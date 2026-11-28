@@ -1,0 +1,127 @@
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { cn } from '@/lib/cn'
+import { icons } from '@/foundations'
+import { LogoMark } from '@/components/brand/Logo'
+import { borderedField } from './fieldStyles'
+
+/**
+ * Figma · Button
+ * Variantes: primary | secondary | tertiary | outlined | danger
+ * Estados: hover, pressed, focus (teclado), disabled, loading
+ */
+type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'tertiary'
+  | 'outlined'
+  | 'danger'
+  | 'ghost'
+
+type ButtonSize = 'md' | 'sm' | 'icon'
+
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: ButtonVariant
+  size?: ButtonSize
+  loading?: boolean
+  selected?: boolean
+  loadingLabel?: string
+  leftIcon?: ReactNode
+  /** No loading, mostra o mark do ritmo (como no Figma) */
+  loadingMark?: boolean
+}
+
+const base =
+  'inline-flex items-center justify-center gap-2 typo-small-strong select-none disabled:pointer-events-none'
+
+const variants: Record<ButtonVariant, string> = {
+  primary: cn(
+    'rounded-md bg-primary text-on-primary transition-ritmo-quick',
+    'hover:bg-primary-hover',
+    'active:bg-primary-pressed',
+    'focus-visible:focus-ring',
+    'disabled:bg-fill-1 disabled:text-text-disabled',
+  ),
+  secondary: cn(
+    'rounded-md bg-fill-1 text-text transition-ritmo-quick',
+    'hover:shadow-[inset_0_0_0_999px_var(--color-tint-hover-soft)]',
+    'active:shadow-[inset_0_0_0_999px_var(--color-tint-pressed)]',
+    'focus-visible:focus-ring',
+    'disabled:text-text-disabled',
+  ),
+  tertiary: cn(
+    'rounded-md bg-transparent text-text transition-ritmo-quick',
+    'hover:bg-tint-hover-soft',
+    'active:bg-tint-pressed',
+    'focus-visible:focus-ring',
+    'disabled:text-text-disabled',
+  ),
+  outlined: borderedField,
+  danger: cn(
+    'rounded-md bg-danger text-on-primary transition-ritmo-quick',
+    'hover:opacity-90',
+    'active:opacity-80',
+    'focus-visible:focus-ring',
+    'disabled:bg-fill-1 disabled:text-text-disabled disabled:opacity-100',
+  ),
+  ghost: cn(
+    'rounded-md bg-transparent text-text transition-ritmo-quick',
+    'hover:bg-tint-hover-soft',
+    'active:bg-tint-pressed',
+    'focus-visible:focus-ring',
+    'disabled:text-text-disabled',
+    'data-[selected=true]:bg-tint-selected',
+  ),
+}
+
+const sizes: Record<ButtonSize, string> = {
+  md: 'h-12 w-full px-4',
+  sm: 'h-11 w-auto min-w-0 px-4',
+  icon: 'size-10 shrink-0',
+}
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  loading = false,
+  selected = false,
+  loadingLabel,
+  loadingMark = true,
+  leftIcon,
+  className,
+  children,
+  disabled,
+  type = 'button',
+  ...props
+}: ButtonProps) {
+  const isDisabled = disabled || loading
+
+  return (
+    <button
+      type={type}
+      className={cn(base, variants[variant], sizes[size], className)}
+      disabled={isDisabled}
+      data-selected={selected || undefined}
+      aria-busy={loading || undefined}
+      {...props}
+    >
+      {loading ? (
+        <>
+          {loadingMark ? <LogoMark className="size-4" /> : null}
+          <span className="typo-small-strong">{loadingLabel ?? '...'}</span>
+        </>
+      ) : (
+        <>
+          {leftIcon ? (
+            <span
+              className="inline-flex shrink-0"
+              style={{ width: icons.sizeInText, height: icons.sizeInText }}
+            >
+              {leftIcon}
+            </span>
+          ) : null}
+          {children}
+        </>
+      )}
+    </button>
+  )
+}
