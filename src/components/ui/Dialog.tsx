@@ -45,7 +45,7 @@ export function Dialog({
           'transition-ritmo-medium',
         )}
       >
-        <h2 id="ritmo-dialog-title" className="typo-title-sm text-text">
+        <h2 id="ritmo-dialog-title" className="typo-title text-text">
           {title}
         </h2>
         <div className="mt-3 typo-small text-text-muted">{children}</div>

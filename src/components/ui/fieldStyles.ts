@@ -2,7 +2,8 @@ import { cn } from '@/lib/cn'
 
 /**
  * Regras de interação — "Com borda (campo, chip, opção)"
- * Hover só escurece a borda. Selecionado = primary + primary-soft. Erro = danger.
+ * Hover só escurece a borda. Foco = borda primary (não anel offset de botão).
+ * Selecionado = primary + primary-soft. Erro = danger.
  */
 export const borderedField = cn(
   'rounded-md border bg-fill-1 text-text',
@@ -10,7 +11,7 @@ export const borderedField = cn(
   'transition-ritmo-quick',
   'hover:border-border-hover',
   'active:border-border-hover',
-  'focus-visible:focus-ring',
+  'outline-none focus-visible:border-primary',
   'disabled:cursor-not-allowed disabled:text-text-disabled disabled:border-border',
   'data-[selected=true]:border-primary data-[selected=true]:bg-primary-soft',
   'data-[error=true]:border-danger',

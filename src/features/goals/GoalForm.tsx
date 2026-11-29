@@ -42,12 +42,19 @@ export function GoalForm({
   const [name, setName] = useState(initialName)
   const [target, setTarget] = useState(initialTarget)
   const [error, setError] = useState<string | null>(null)
+  /** Nome que gerou nome-repetido — evita `""` se o usuário apagar o campo */
+  const [errorName, setErrorName] = useState('')
   const canSave = name.trim().length > 0
   const belowDone = alreadyDone > 0 && target < alreadyDone
 
+  function clearError() {
+    setError(null)
+    setErrorName('')
+  }
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    setError(null)
+    clearError()
     if (!name.trim()) {
       setError('nome-vazio')
       return
@@ -57,7 +64,10 @@ export function GoalForm({
       return
     }
     const result = await onSubmit(name, target)
-    if (!result.ok) setError(result.error)
+    if (!result.ok) {
+      setError(result.error)
+      if (result.error === 'nome-repetido') setErrorName(name.trim())
+    }
   }
 
   return (
@@ -68,11 +78,15 @@ export function GoalForm({
           name="name"
           placeholder="Meditar, nadar, ler..."
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value)
+            // Qualquer edição limpa erro de nome (vazio / repetido)
+            if (error === 'nome-vazio' || error === 'nome-repetido') clearError()
+          }}
           error={error === 'nome-vazio' || error === 'nome-repetido'}
           hint={
             error === 'nome-vazio' || error === 'nome-repetido'
-              ? errorMessage(error, name)
+              ? errorMessage(error, errorName || name)
               : undefined
           }
         />
@@ -81,7 +95,10 @@ export function GoalForm({
           <p className="typo-small-strong text-text">Quantas vezes por semana?</p>
           <Stepper
             value={target}
-            onChange={setTarget}
+            onChange={(value) => {
+              setTarget(value)
+              if (error === 'numero-fora') clearError()
+            }}
             error={error === 'numero-fora'}
           />
           {error === 'numero-fora' ? (
@@ -106,11 +123,12 @@ export function GoalForm({
       </div>
 
       <div className="mt-6 grid shrink-0 grid-cols-2 gap-3 pt-2">
-        <Button type="button" variant="secondary" onClick={onCancel}>
+        <Button type="button" variant="secondary" size="sm" onClick={onCancel}>
           Cancelar
         </Button>
         <Button
           type="submit"
+          size="sm"
           disabled={!canSave}
           loading={loading}
           loadingLabel="Salvando..."

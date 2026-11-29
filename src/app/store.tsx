@@ -7,7 +7,14 @@ import {
   useReducer,
   type ReactNode,
 } from 'react'
-import { ApiError, api, getToken, setToken } from '@/lib/api'
+import {
+  ApiError,
+  api,
+  getCachedUser,
+  getToken,
+  setCachedUser,
+  setToken,
+} from '@/lib/api'
 import type {
   Completion,
   Goal,
@@ -248,9 +255,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         cachedAt,
       })
     } catch (err) {
-      const offline = err instanceof ApiError && err.code === 'sem-conexao'
+      const unauthorized =
+        err instanceof ApiError &&
+        (err.status === 401 || err.code === 'nao-autorizado')
+      // sem-conexao OU 500 (Docker/DB fora): usa cache + banner offline
       const cache = readWeekCache()
-      if (offline && cache && (cache.goals.length > 0 || cache.completions.length > 0)) {
+      if (
+        !unauthorized &&
+        cache &&
+        (cache.goals.length > 0 || cache.completions.length > 0)
+      ) {
         dispatch({
           type: 'SET_WEEK',
           goals: cache.goals,
@@ -275,9 +289,29 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       try {
         const data = await api<{ user: User }>('/auth/me')
         if (cancelled) return
+        setCachedUser(data.user)
         dispatch({ type: 'BOOTSTRAP_DONE', user: data.user })
-      } catch {
+      } catch (err) {
+        // 401 = token inválido. 500/sem-conexao (ex.: Docker/DB fora) = mantém sessão
+        const unauthorized =
+          err instanceof ApiError &&
+          (err.status === 401 || err.code === 'nao-autorizado')
+
+        if (!unauthorized) {
+          const cached = getCachedUser() ?? {
+            id: 'offline',
+            name: 'Você',
+            email: '',
+            initials: '?',
+          }
+          if (!cancelled) {
+            dispatch({ type: 'BOOTSTRAP_DONE', user: cached })
+          }
+          return
+        }
+
         setToken(null)
+        sessionStorage.setItem('ritmo_session_expired', '1')
         if (!cancelled) dispatch({ type: 'BOOTSTRAP_DONE', user: null })
       }
     }
@@ -292,7 +326,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [state.authenticated, refreshWeek])
 
   const apiStore = useMemo<StoreApi>(() => {
-    return {
+    const store: StoreApi = {
       state,
       refreshWeek,
       pushToast,
@@ -310,6 +344,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             body: JSON.stringify({ email, password }),
           })
           setToken(data.token)
+          setCachedUser(data.user)
           dispatch({ type: 'SET_AUTH', user: data.user })
           return { ok: true }
         } catch (err) {
@@ -326,6 +361,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             body: JSON.stringify({ accessToken }),
           })
           setToken(data.token)
+          setCachedUser(data.user)
           dispatch({ type: 'SET_AUTH', user: data.user })
           return { ok: true }
         } catch (err) {
@@ -340,6 +376,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             body: JSON.stringify({ name, email, password }),
           })
           setToken(data.token)
+          setCachedUser(data.user)
           dispatch({ type: 'SET_AUTH', user: data.user })
           return { ok: true }
         } catch (err) {
@@ -372,6 +409,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             },
           )
           setToken(data.token)
+          setCachedUser(data.user)
           dispatch({ type: 'SET_AUTH', user: data.user })
           return { ok: true }
         } catch (err) {
@@ -432,27 +470,49 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             },
           })
         } catch (err) {
+          if (!(err instanceof ApiError)) {
+            pushToast({
+              message: `Não deu pra marcar "${goal.name}". Tente de novo.`,
+              tone: 'danger',
+              actionLabel: 'Tentar de novo',
+              onAction: () => {
+                void store.markDone(id)
+              },
+            })
+            return
+          }
+
+          // Figma · já fechada / conflito em outro aparelho ou aba
           if (
-            err instanceof ApiError &&
-            (err.code === 'ja-completa' ||
-              err.code === 'already-complete' ||
-              err.status === 409)
+            err.code === 'meta-fechada' ||
+            err.code === 'ja-completa' ||
+            err.code === 'already-complete'
           ) {
             void refreshWeek()
             pushToast({
               message: `Você já completou "${goal.name}" ${goal.target}x nesta semana.`,
               tone: 'danger',
               actionLabel: 'Entendi',
-              onAction: () => undefined,
             })
             return
           }
+
+          if (err.code === 'ja-marcada-hoje') {
+            void refreshWeek()
+            pushToast({
+              message: `Você já marcou "${goal.name}" hoje.`,
+              tone: 'danger',
+              actionLabel: 'Entendi',
+            })
+            return
+          }
+
           pushToast({
             message: `Não deu pra marcar "${goal.name}". Tente de novo.`,
             tone: 'danger',
             actionLabel: 'Tentar de novo',
             onAction: () => {
-              void apiStore.markDone(id)
+              void store.markDone(id)
             },
           })
         }
@@ -467,7 +527,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             tone: 'danger',
             actionLabel: 'Tentar de novo',
             onAction: () => {
-              void apiStore.undoCompletion(completionId)
+              void store.undoCompletion(completionId)
             },
           })
         }
@@ -492,6 +552,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
                   pushToast({
                     message: 'Não deu pra desfazer. Tente de novo.',
                     tone: 'danger',
+                    actionLabel: 'Tentar de novo',
+                    onAction: () => {
+                      void api(`/goals/${data.goal.id}`, { method: 'DELETE' })
+                        .then(() =>
+                          dispatch({ type: 'DELETE_GOAL', id: data.goal.id }),
+                        )
+                        .catch(() => undefined)
+                    },
                   }),
                 )
             },
@@ -540,30 +608,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         } catch {
           dispatch({ type: 'SET_DELETING', value: false })
           pushToast({
-            message: `Não deu pra excluir '${label}'. Confira a conexão.`,
+            message: `Não deu pra excluir "${label}". Confira a conexão.`,
             tone: 'danger',
             actionLabel: 'Tentar de novo',
             onAction: () => {
-              dispatch({ type: 'SET_DELETING', value: true })
-              void api(`/goals/${id}`, { method: 'DELETE' })
-                .then(() => {
-                  dispatch({ type: 'DELETE_GOAL', id })
-                  dispatch({ type: 'SET_DELETING', value: false })
-                  pushToast({ message: `"${label}" foi excluída` })
-                })
-                .catch(() => {
-                  dispatch({ type: 'SET_DELETING', value: false })
-                  pushToast({
-                    message: `Não deu pra excluir '${label}'. Confira a conexão.`,
-                    tone: 'danger',
-                  })
-                })
+              void store.deleteGoal(id)
             },
           })
           return { ok: false, error: 'erro-excluir' }
         }
       },
     }
+    return store
   }, [state, refreshWeek, pushToast, dismissToast])
 
   return (

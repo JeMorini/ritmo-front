@@ -5,9 +5,9 @@ import { LogoMark } from '@/components/brand/Logo'
 import { borderedField } from './fieldStyles'
 
 /**
- * Figma · Button
- * Variantes: primary | secondary | tertiary | outlined | danger
- * Estados: hover, pressed, focus (teclado), disabled, loading
+ * Figma · Regras de interação
+ * primary | secondary (preenchido) | outlined (com borda) | tertiary/ghost (sem borda)
+ * Foco só teclado · loading mantém tamanho e cor · selected não muda peso
  */
 type ButtonVariant =
   | 'primary'
@@ -39,38 +39,44 @@ const variants: Record<ButtonVariant, string> = {
     'hover:bg-primary-hover',
     'active:bg-primary-pressed',
     'focus-visible:focus-ring',
-    'disabled:bg-fill-1 disabled:text-text-disabled',
   ),
   secondary: cn(
     'rounded-md bg-fill-1 text-text transition-ritmo-quick',
     'hover:shadow-[inset_0_0_0_999px_var(--color-tint-hover-soft)]',
     'active:shadow-[inset_0_0_0_999px_var(--color-tint-pressed)]',
     'focus-visible:focus-ring',
-    'disabled:text-text-disabled',
   ),
   tertiary: cn(
     'rounded-md bg-transparent text-text transition-ritmo-quick',
     'hover:bg-tint-hover-soft',
     'active:bg-tint-pressed',
     'focus-visible:focus-ring',
-    'disabled:text-text-disabled',
+    'data-[selected=true]:bg-tint-selected',
   ),
   outlined: borderedField,
   danger: cn(
-    'rounded-md bg-danger text-on-primary transition-ritmo-quick',
+    'rounded-md bg-danger text-on-danger transition-ritmo-quick',
     'hover:opacity-90',
     'active:opacity-80',
     'focus-visible:focus-ring',
-    'disabled:bg-fill-1 disabled:text-text-disabled disabled:opacity-100',
   ),
   ghost: cn(
     'rounded-md bg-transparent text-text transition-ritmo-quick',
     'hover:bg-tint-hover-soft',
     'active:bg-tint-pressed',
     'focus-visible:focus-ring',
-    'disabled:text-text-disabled',
     'data-[selected=true]:bg-tint-selected',
   ),
+}
+
+/** Cores de disabled — NÃO aplicar no loading (Figma mantém a cor da variante) */
+const disabledColors: Record<ButtonVariant, string> = {
+  primary: 'disabled:bg-fill-1 disabled:text-text-disabled',
+  secondary: 'disabled:text-text-disabled',
+  tertiary: 'disabled:text-text-disabled',
+  outlined: '',
+  danger: 'disabled:bg-fill-1 disabled:text-text-disabled disabled:opacity-100',
+  ghost: 'disabled:text-text-disabled',
 }
 
 const sizes: Record<ButtonSize, string> = {
@@ -98,9 +104,16 @@ export function Button({
   return (
     <button
       type={type}
-      className={cn(base, variants[variant], sizes[size], className)}
+      className={cn(
+        base,
+        variants[variant],
+        !loading && disabledColors[variant],
+        sizes[size],
+        className,
+      )}
       disabled={isDisabled}
       data-selected={selected || undefined}
+      data-loading={loading || undefined}
       aria-busy={loading || undefined}
       {...props}
     >
@@ -114,7 +127,7 @@ export function Button({
           {leftIcon ? (
             <span
               className="inline-flex shrink-0"
-              style={{ width: icons.sizeInText, height: icons.sizeInText }}
+              style={{ width: icons.sizeButton, height: icons.sizeButton }}
             >
               {leftIcon}
             </span>

@@ -15,7 +15,7 @@ export function Banner({
     <div
       role="alert"
       className={cn(
-        'flex items-start gap-3 rounded-md bg-danger-bg px-4 py-3',
+        'flex items-start gap-3 rounded-md border border-danger/40 bg-danger-bg px-4 py-3',
         className,
       )}
     >

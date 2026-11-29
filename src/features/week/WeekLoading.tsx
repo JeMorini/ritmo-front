@@ -26,24 +26,26 @@ export function WeekLoading() {
         aria-label="Carregando sua semana"
       >
         <aside className="flex flex-col">
-          <div className="flex w-full max-w-[400px] flex-col gap-4">
-            <Skeleton className="h-2 w-full rounded-full" />
-            <Skeleton className="h-5 w-[85%]" />
-          </div>
-          <div className="mt-8 border-b border-divider" />
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Skeleton className="h-9 w-32" />
-            <Skeleton className="h-9 w-44" />
-            <Skeleton className="h-9 w-56" />
-            <Skeleton className="h-9 w-36" />
-            <Skeleton className="h-9 w-48" />
-            <Skeleton className="h-9 w-28" />
-            <Skeleton className="h-9 w-40" />
-            <Skeleton className="h-9 w-36" />
+          <div className="flex w-full max-w-[400px] flex-col">
+            <div className="flex flex-col gap-4">
+              <Skeleton className="h-2 w-full rounded-full" />
+              <Skeleton className="h-5 w-[85%]" />
+            </div>
+            <div className="mt-8 border-b border-divider" />
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Skeleton className="h-9 w-32" />
+              <Skeleton className="h-9 w-44" />
+              <Skeleton className="h-9 w-56" />
+              <Skeleton className="h-9 w-36" />
+              <Skeleton className="h-9 w-48" />
+              <Skeleton className="h-9 w-28" />
+              <Skeleton className="h-9 w-40" />
+              <Skeleton className="h-9 w-36" />
+            </div>
           </div>
         </aside>
 
-        <section className="flex flex-col gap-10 border-l border-divider pl-16">
+        <section className="flex flex-col gap-6 border-l border-divider pl-16">
           <Skeleton className="mt-2.5 h-7 w-36" />
           <div className="flex flex-col gap-4">
             {Array.from({ length: 5 }).map((_, i) => (

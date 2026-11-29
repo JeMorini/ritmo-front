@@ -10,6 +10,7 @@ export const colors = {
   textSubtle: 'var(--color-text-subtle)',
   textDisabled: 'var(--color-text-disabled)',
   onPrimary: 'var(--color-on-primary)',
+  onDanger: 'var(--color-on-danger)',
   bg: 'var(--color-bg)',
   surface: 'var(--color-surface)',
   fill1: 'var(--color-fill-1)',

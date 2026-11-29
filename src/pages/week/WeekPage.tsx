@@ -17,24 +17,13 @@ import { WeekLoading } from '@/features/week/WeekLoading'
 import { icons } from '@/foundations'
 import { cn } from '@/lib/cn'
 import { formatTime, isToday } from '@/lib/date'
-import type { WeekStatus } from '@/types/goal'
-
-function devForceStatus(status: WeekStatus): WeekStatus {
-  if (!import.meta.env.DEV || typeof window === 'undefined') return status
-  const force = new URLSearchParams(window.location.search).get('force')
-  if (force === 'loading' || force === 'error') return force
-  return status
-}
 
 export function WeekPage() {
   const { state, markDone, undoCompletion, refreshWeek, openOverlay } = useStore()
-  const { goals, completions, weekStatus: rawStatus, offline, cachedAt } = state
-  const weekStatus = devForceStatus(rawStatus)
+  const { goals, completions, weekStatus, offline, cachedAt } = state
 
   const markedTodayIds = new Set(
-    offline
-      ? []
-      : completions.filter((c) => isToday(c.at)).map((c) => c.goalId),
+    completions.filter((c) => isToday(c.at)).map((c) => c.goalId),
   )
   const totalDone = goals.reduce((acc, g) => acc + g.done, 0)
   const totalTarget = goals.reduce((acc, g) => acc + g.target, 0)
@@ -69,7 +58,7 @@ export function WeekPage() {
             {offline && cachedAt ? (
               <OfflineBanner
                 variant="semana"
-                className="mb-8"
+                className="mb-6"
                 savedAtLabel={formatTime(cachedAt)}
               />
             ) : null}
@@ -82,52 +71,64 @@ export function WeekPage() {
 
             {showContent && !isEmpty ? (
               <div className="grid gap-10 lg:grid-cols-[minmax(0,464px)_minmax(0,1fr)] lg:gap-0">
+                {/* Figma · coluna 464 · conteúdo 400 · gap 64 até o divisor (tracinho não encosta) */}
                 <aside className="flex flex-col">
-                  <Progress value={totalDone} max={totalTarget} />
+                  <div className="flex w-full flex-col lg:max-w-[400px]">
+                    <Progress value={totalDone} max={totalTarget} />
 
-                  {weekComplete ? (
-                    <WeekCompleteBanner total={totalTarget} />
-                  ) : null}
+                    {weekComplete ? (
+                      <WeekCompleteBanner total={totalTarget} />
+                    ) : null}
 
-                  <div className="mt-8 border-b border-divider" />
+                    <div className="mt-8 border-b border-divider" />
 
-                  <div className="mt-6 flex flex-col gap-4">
-                    <div className="flex flex-wrap gap-2">
-                      {goals.map((goal) => (
-                        <Chip
-                          key={goal.id}
-                          label={goal.name}
-                          done={goal.done}
-                          target={goal.target}
-                          markedToday={markedTodayIds.has(goal.id)}
-                          onClick={
-                            offline
-                              ? undefined
-                              : () => void markDone(goal.id)
-                          }
-                        />
-                      ))}
+                    <div className="mt-6 flex flex-col gap-4">
+                      <div className="flex flex-wrap gap-2">
+                        {goals.map((goal) => (
+                          <Chip
+                            key={goal.id}
+                            label={goal.name}
+                            done={goal.done}
+                            target={goal.target}
+                            markedToday={markedTodayIds.has(goal.id)}
+                            onClick={
+                              offline
+                                ? undefined
+                                : () => void markDone(goal.id)
+                            }
+                          />
+                        ))}
+                      </div>
+
+                      <Link
+                        to="/metas"
+                        className="w-fit rounded-sm typo-small text-text-muted underline underline-offset-2 transition-ritmo-quick hover:text-text focus-visible:focus-ring"
+                      >
+                        Gerenciar metas
+                      </Link>
                     </div>
-
-                    <Link
-                      to="/metas"
-                      className="w-fit rounded-sm typo-small text-text-muted underline underline-offset-2 transition-ritmo-quick hover:text-text focus-visible:focus-ring"
-                    >
-                      Gerenciar metas
-                    </Link>
                   </div>
                 </aside>
 
-                <section className="flex flex-col gap-10 lg:border-l lg:border-divider lg:pl-16">
-                  <h1 className="typo-title text-text lg:pt-2.5">Sua semana</h1>
-                  <ActivityFeed
-                    completions={completions}
-                    onUndo={
-                      offline
-                        ? undefined
-                        : (id) => void undoCompletion(id)
-                    }
-                  />
+                <section className="flex flex-col lg:border-l lg:border-divider lg:pl-16">
+                  {/* Figma · título + empty no mesmo bloco (gap 8), como título/subtítulo */}
+                  <header className="flex flex-col gap-2 lg:pt-2.5">
+                    <h1 className="typo-title leading-6 text-text">Sua semana</h1>
+                    {completions.length === 0 ? (
+                      <p className="max-w-[22rem] typo-small leading-5 text-text-muted">
+                        Você ainda não completou nenhuma meta nesta semana.
+                        Quando fizer uma, toque nela aqui em cima.
+                      </p>
+                    ) : null}
+                  </header>
+                  {completions.length > 0 ? (
+                    <div className="mt-6">
+                      <ActivityFeed
+                        completions={completions}
+                        onUndo={(id) => void undoCompletion(id)}
+                      />
+                    </div>
+                  ) : null}
                 </section>
               </div>
             ) : null}

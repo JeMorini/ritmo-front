@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useStore } from '@/app/store'
 import { GoogleButton } from '@/components/auth/GoogleButton'
 import { Banner } from '@/components/ui/Banner'
@@ -9,6 +9,7 @@ import { Divider } from '@/components/ui/Divider'
 import { Input } from '@/components/ui/Input'
 import { PasswordField } from '@/components/ui/PasswordField'
 import { TextLink } from '@/components/ui/TextLink'
+import { EMAIL_HINT, isValidEmail } from '@/lib/email'
 
 export function SignUpPage() {
   const navigate = useNavigate()
@@ -17,20 +18,33 @@ export function SignUpPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<'email-em-uso' | 'offline' | 'erro' | null>(
+    null,
+  )
+  const [emailError, setEmailError] = useState(false)
+  const shortPassword = password.length > 0 && password.length < 8
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
+    if (!isValidEmail(email)) {
+      setEmailError(true)
+      return
+    }
+    if (password.length < 8) return
     setLoading(true)
     setError(null)
     const result = await register(name, email, password)
     setLoading(false)
     if (!result.ok) {
-      setError(
-        result.error === 'email-em-uso'
-          ? 'Já existe uma conta com esse e-mail.'
-          : 'Não deu pra criar a conta. Tente de novo.',
-      )
+      if (result.error === 'email-em-uso') {
+        setError('email-em-uso')
+        return
+      }
+      if (result.error === 'sem-conexao') {
+        setError('offline')
+        return
+      }
+      setError('erro')
       return
     }
     navigate('/semana')
@@ -52,7 +66,13 @@ export function SignUpPage() {
       <div className="flex flex-col gap-6">
         <GoogleButton />
 
-        {error ? <Banner>{error}</Banner> : null}
+        {error === 'offline' ? (
+          <Banner>Sem conexão. Confira a internet e tente de novo.</Banner>
+        ) : null}
+
+        {error === 'erro' ? (
+          <Banner>Não deu pra criar a conta. Tente de novo.</Banner>
+        ) : null}
 
         <Divider label="ou com e-mail" />
 
@@ -64,6 +84,7 @@ export function SignUpPage() {
             placeholder="Como podemos te chamar?"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            disabled={loading}
             required
           />
           <Input
@@ -73,9 +94,30 @@ export function SignUpPage() {
             autoComplete="email"
             placeholder="voce@email.com"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              if (emailError) setEmailError(false)
+              if (error === 'email-em-uso') setError(null)
+            }}
+            onBlur={() => {
+              if (email.length > 0 && !isValidEmail(email)) setEmailError(true)
+            }}
+            error={emailError || error === 'email-em-uso'}
+            hint={emailError ? EMAIL_HINT : undefined}
+            disabled={loading}
             required
           />
+          {error === 'email-em-uso' ? (
+            <p className="-mt-3 typo-caption text-danger">
+              Já existe uma conta com esse e-mail.{' '}
+              <Link
+                to="/entrar"
+                className="underline underline-offset-2 transition-ritmo-quick hover:text-primary-text"
+              >
+                Quer entrar?
+              </Link>
+            </p>
+          ) : null}
           <PasswordField
             label="Senha"
             name="password"
@@ -83,11 +125,17 @@ export function SignUpPage() {
             placeholder="Crie uma senha"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            hint="Mínimo de 8 caracteres."
+            error={shortPassword}
+            hint={
+              shortPassword
+                ? 'A senha precisa ter pelo menos 8 caracteres.'
+                : 'Mínimo de 8 caracteres.'
+            }
             minLength={8}
+            disabled={loading}
             required
           />
-          <Button type="submit" loading={loading} loadingLabel="Criando...">
+          <Button type="submit" loading={loading} loadingLabel="Criando conta...">
             Criar conta
           </Button>
         </form>

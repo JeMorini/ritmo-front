@@ -22,12 +22,16 @@
   --color-text-subtle: #7f7f80;
   --color-text-disabled: var(--color-zinc-600);
   --color-on-primary: var(--color-zinc-950);
+  /* Figma · texto sobre botão danger (Excluir) */
+  --color-on-danger: var(--color-zinc-100);
 
   /* Fundos */
   --color-bg: var(--color-zinc-950);
   --color-surface: var(--color-zinc-925);
   --color-fill-1: var(--color-zinc-900);
   --color-fill-2: var(--color-zinc-850);
+  /* Figma · Chip padrão (Semana) */
+  --color-chip: #0f0f12;
   --color-overlay: color-mix(in oklab, black 60%, transparent);
 
   /* Bordas e tints */
@@ -48,7 +52,7 @@
   --color-primary-text: var(--color-lime-300);
   --color-focus: var(--color-lime-300);
   --color-danger: var(--color-red-400);
-  /* Figma · Banner/Toast danger — fundo #281010, ícone red-400, texto branco */
+  /* Figma · Banner danger — fundo #281010 (Toast de erro usa fill-2 + ícone danger) */
   --color-danger-bg: #281010;
   /* Figma · Semana fechada — fundo #1A220E */
   --color-success-bg: #1a220e;
@@ -234,6 +238,43 @@
     transition-timing-function: var(--ease-ritmo);
   }
 
+  /* Figma · EmptyIllustration — CSS sobe no 1º paint (SMIL atrasava) */
+  @keyframes empty-ring-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes empty-orbit-rotate {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes empty-mark-counter {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .empty-illu-ring {
+    transform-box: view-box;
+    transform-origin: 100px 100px;
+    animation: empty-ring-rotate 4s linear infinite;
+  }
+
+  .empty-illu-orbit {
+    transform-box: view-box;
+    transform-origin: 100px 100px;
+    animation: empty-orbit-rotate 3s linear infinite;
+  }
+
+  .empty-illu-mark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: empty-mark-counter 3s linear infinite;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .transition-ritmo-quick,
     .transition-ritmo-fast,
@@ -241,6 +282,11 @@
       transition: none !important;
     }
 
+    .empty-illu-ring,
+    .empty-illu-orbit,
+    .empty-illu-mark {
+      animation: none !important;
+    }
   }
 }
 

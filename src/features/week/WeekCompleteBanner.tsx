@@ -29,7 +29,7 @@ export function WeekCompleteBanner({ total }: { total: number }) {
   return (
     <div
       role="status"
-      className="mt-6 flex w-full max-w-[400px] items-start gap-3 rounded-md bg-success-bg px-4 py-3"
+      className="mt-6 flex w-full items-start gap-3 rounded-md bg-success-bg px-4 py-3"
     >
       <CircleCheck
         strokeWidth={icons.strokeWidth}

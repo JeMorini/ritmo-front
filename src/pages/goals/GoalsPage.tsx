@@ -96,7 +96,7 @@ export function GoalsPage() {
             <aside className="hidden flex-col lg:flex">
               <Link
                 to="/semana"
-                className="inline-flex w-fit items-center gap-2 rounded-sm typo-caption text-text-muted transition-ritmo-quick hover:text-text focus-visible:focus-ring"
+                className="inline-flex w-fit items-center gap-2 rounded-sm typo-small text-text-muted transition-ritmo-quick hover:text-text focus-visible:focus-ring"
               >
                 <ArrowLeft
                   strokeWidth={icons.strokeWidth}

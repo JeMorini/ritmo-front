@@ -5,7 +5,8 @@ import { cn } from '@/lib/cn'
 
 /**
  * Figma · HistoryItem
- * desktop: nome corta em 170px · mobile: ocupa espaço livre
+ * desktop: "Você completou {nome} às HH:MM" · nome corta em 170px
+ * mobile: "{nome} HH:MM Desfazer" (sem "Você completou… às")
  */
 export function HistoryItem({
   goalName,
@@ -18,6 +19,8 @@ export function HistoryItem({
   onUndo?: () => void
   compact?: boolean
 }) {
+  const time = formatTime(at)
+
   return (
     <div className={cn('flex items-start gap-3', compact && 'gap-2')}>
       <CircleCheck
@@ -31,22 +34,38 @@ export function HistoryItem({
           compact ? 'typo-caption' : 'typo-small',
         )}
       >
-        Você completou{' '}
-        <span
-          className={cn(
-            'inline-block max-w-full truncate align-bottom text-text lg:max-w-[170px]',
-            compact ? 'typo-caption font-medium' : 'typo-small-strong',
-          )}
-          title={goalName}
-        >
-          {goalName}
-        </span>{' '}
-        às {formatTime(at)}
+        {/* Desktop */}
+        <span className="hidden lg:inline">
+          Você completou{' '}
+          <span
+            className={cn(
+              'inline-block max-w-[170px] truncate align-bottom text-text',
+              compact ? 'typo-caption font-medium' : 'typo-small-strong',
+            )}
+            title={goalName}
+          >
+            {goalName}
+          </span>{' '}
+          às {time}
+        </span>
+        {/* Mobile · formato curto */}
+        <span className="inline lg:hidden">
+          <span
+            className={cn(
+              'inline-block max-w-full truncate align-bottom text-text',
+              compact ? 'typo-caption font-medium' : 'typo-small-strong',
+            )}
+            title={goalName}
+          >
+            {goalName}
+          </span>{' '}
+          {time}
+        </span>
       </p>
       {onUndo ? (
         <button
           type="button"
-          className="shrink-0 rounded-sm typo-caption text-text-muted underline underline-offset-2 transition-ritmo-quick hover:text-text focus-visible:focus-ring"
+          className="shrink-0 rounded-sm px-1.5 py-0.5 typo-caption text-text-muted underline underline-offset-2 transition-ritmo-quick hover:bg-tint-hover-soft hover:text-text active:bg-tint-pressed focus-visible:focus-ring"
           onClick={onUndo}
         >
           Desfazer

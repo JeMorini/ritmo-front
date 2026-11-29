@@ -48,17 +48,17 @@ export function Sheet({
           'transition-ritmo-medium',
         )}
       >
-        <header className="flex shrink-0 items-start justify-between gap-3 px-5 pt-5 pb-2">
+        <header className="flex shrink-0 items-start justify-between gap-3 px-8 pt-8 pb-3">
           <h2 className="typo-title text-text">{title}</h2>
           <IconButton label="Fechar" onClick={onClose}>
             <X strokeWidth={icons.strokeWidth} className="size-full" />
           </IconButton>
         </header>
-        <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-5 pb-5 pt-2">
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-8 pb-8 pt-3">
           {children}
         </div>
         {footer ? (
-          <footer className="shrink-0 border-t border-divider px-5 py-4">
+          <footer className="shrink-0 border-t border-divider px-8 py-4">
             {footer}
           </footer>
         ) : null}

@@ -14,7 +14,7 @@ export function GoalsLoading() {
       <aside className="flex flex-col">
         <Link
           to="/semana"
-          className="inline-flex w-fit items-center gap-2 rounded-sm typo-caption text-text-muted focus-visible:focus-ring"
+          className="inline-flex w-fit items-center gap-2 rounded-sm typo-small text-text-muted focus-visible:focus-ring"
         >
           <ArrowLeft
             strokeWidth={icons.strokeWidth}

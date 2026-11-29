@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 import type { Toast as ToastType } from '@/types/goal'
 
-/** Figma · Toast — mark + mensagem + ação opcional (Desfazer) */
+/** Figma · Toast — ícone + mensagem + ação opcional (Desfazer / Tentar de novo / Entendi) */
 export function ToastStack({
   toasts,
   onDismiss,
@@ -40,9 +40,9 @@ function ToastItem({
     <div
       role="status"
       className={cn(
-        'pointer-events-auto flex w-full max-w-[var(--width-content)] items-center gap-3 rounded-md px-4 py-3 shadow-ritmo',
+        // Figma · Toast success e erro usam o mesmo fundo fill-2
+        'pointer-events-auto flex w-full max-w-[var(--width-content)] items-center gap-3 rounded-md bg-fill-2 px-4 py-3 shadow-ritmo',
         'typo-small text-text',
-        isDanger ? 'bg-danger-bg' : 'bg-fill-2',
       )}
     >
       {isDanger ? (
@@ -59,7 +59,7 @@ function ToastItem({
         />
       )}
       <p className="min-w-0 flex-1 text-text">{toast.message}</p>
-      {toast.actionLabel && toast.onAction ? (
+      {toast.actionLabel ? (
         <button
           type="button"
           className="shrink-0 rounded-sm typo-small-strong text-primary transition-ritmo-quick hover:text-primary-hover focus-visible:focus-ring"

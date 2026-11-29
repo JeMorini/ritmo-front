@@ -1,5 +1,8 @@
+import type { User } from '@/types/goal'
+
 const API_BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:3001'
 const TOKEN_KEY = 'ritmo_token'
+const USER_KEY = 'ritmo_user'
 
 export class ApiError extends Error {
   status: number
@@ -18,7 +21,25 @@ export function getToken() {
 
 export function setToken(token: string | null) {
   if (token) localStorage.setItem(TOKEN_KEY, token)
-  else localStorage.removeItem(TOKEN_KEY)
+  else {
+    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(USER_KEY)
+  }
+}
+
+export function getCachedUser(): User | null {
+  try {
+    const raw = localStorage.getItem(USER_KEY)
+    if (!raw) return null
+    return JSON.parse(raw) as User
+  } catch {
+    return null
+  }
+}
+
+export function setCachedUser(user: User | null) {
+  if (user) localStorage.setItem(USER_KEY, JSON.stringify(user))
+  else localStorage.removeItem(USER_KEY)
 }
 
 export async function api<T>(

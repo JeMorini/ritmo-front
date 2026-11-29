@@ -13,7 +13,7 @@ export function Progress({
   const percent = max === 0 ? 0 : Math.round((value / max) * 100)
 
   return (
-    <div className={cn('flex w-full flex-col gap-4 lg:max-w-[400px]', className)}>
+    <div className={cn('flex w-full flex-col gap-4', className)}>
       <div className="h-2 w-full overflow-hidden rounded-full bg-fill-1">
         <div
           className="h-full rounded-full bg-primary transition-ritmo-fast"
