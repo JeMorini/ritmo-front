@@ -14,3 +14,5 @@ App em `http://localhost:5173`.
 VITE_API_URL=http://localhost:3001
 VITE_GOOGLE_CLIENT_ID=
 ```
+
+Versão final hospedada [https://ritmo-front.vercel.app/](https://ritmo-front.vercel.app/)
