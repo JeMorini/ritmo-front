@@ -11,10 +11,10 @@ export function AuthStatusIcon({
   return (
     <div
       className={cn(
-        'flex size-12 items-center justify-center rounded-full border',
+        'flex size-12 items-center justify-center rounded-full',
         tone === 'primary'
-          ? 'border-primary text-primary'
-          : 'border-danger bg-danger-bg text-danger',
+          ? 'bg-primary-soft text-primary'
+          : 'border border-danger bg-danger-bg text-danger',
       )}
       aria-hidden
     >

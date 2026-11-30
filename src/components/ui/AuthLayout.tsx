@@ -47,7 +47,16 @@ export function AuthLayout({
       >
         {top ? <div className={cn('mb-8', centered && 'w-full')}>{top}</div> : null}
         {showLogo ? <Logo className="mb-8 self-start" /> : null}
-        {icon ? <div className="mb-6 flex justify-center">{icon}</div> : null}
+        {icon ? (
+          <div
+            className={cn(
+              'mb-6 flex',
+              centered ? 'justify-center' : 'justify-start',
+            )}
+          >
+            {icon}
+          </div>
+        ) : null}
         <header
           className={cn(
             'mb-8 flex flex-col gap-2',

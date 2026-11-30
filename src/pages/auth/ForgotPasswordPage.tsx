@@ -57,7 +57,7 @@ export function ForgotPasswordPage() {
       <AuthLayout
         showLogo={false}
         vCenter
-        align="center"
+        align="start"
         icon={<AuthStatusIcon tone="primary" />}
         title="Confira seu e-mail"
         subtitle={
@@ -90,7 +90,7 @@ export function ForgotPasswordPage() {
           >
             {cooldown > 0 ? `Reenviar em ${mm}:${ss}` : 'Reenviar link'}
           </Button>
-          <p className="text-center typo-small text-text-muted">
+          <p className="text-center typo-caption text-text-muted">
             Não chegou? Olhe a caixa de spam ou promoções.
           </p>
         </div>
