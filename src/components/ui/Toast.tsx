@@ -13,7 +13,8 @@ export function ToastStack({
   onDismiss: (id: string) => void
 }) {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex flex-col items-center gap-2 px-5">
+    {/* Mobile: acima do CTA fixo “Cadastrar meta”; desktop: bottom padrão */}
+    <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex flex-col items-center gap-2 px-5 lg:bottom-6">
       {toasts.map((toast) => (
         <ToastItem key={toast.id} toast={toast} onDismiss={onDismiss} />
       ))}

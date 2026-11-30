@@ -1,13 +1,12 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
-import { LogoMark } from '@/components/brand/Logo'
 import { borderedField } from './fieldStyles'
 
 /**
  * Figma · Regras de interação
  * primary | secondary (preenchido) | outlined (com borda) | tertiary/ghost (sem borda)
- * Foco só teclado · loading mantém tamanho e cor · selected não muda peso
+ * Foco só teclado · loading mantém tamanho e cor · spinner = currentColor
  */
 type ButtonVariant =
   | 'primary'
@@ -26,8 +25,6 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   selected?: boolean
   loadingLabel?: string
   leftIcon?: ReactNode
-  /** No loading, mostra o mark do ritmo (como no Figma) */
-  loadingMark?: boolean
 }
 
 const base =
@@ -85,13 +82,21 @@ const sizes: Record<ButtonSize, string> = {
   icon: 'size-10 shrink-0',
 }
 
+function LoadingSpinner() {
+  return (
+    <span
+      className="size-4 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent"
+      aria-hidden
+    />
+  )
+}
+
 export function Button({
   variant = 'primary',
   size = 'md',
   loading = false,
   selected = false,
   loadingLabel,
-  loadingMark = true,
   leftIcon,
   className,
   children,
@@ -119,7 +124,7 @@ export function Button({
     >
       {loading ? (
         <>
-          {loadingMark ? <LogoMark className="size-4" /> : null}
+          <LoadingSpinner />
           <span className="typo-small-strong">{loadingLabel ?? '...'}</span>
         </>
       ) : (
