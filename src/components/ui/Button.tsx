@@ -76,6 +76,16 @@ const disabledColors: Record<ButtonVariant, string> = {
   ghost: 'disabled:text-text-disabled',
 }
 
+/** Figma · loading mantém a cor (atributo disabled não pode cinzar o botão) */
+const loadingColors: Record<ButtonVariant, string> = {
+  primary: 'disabled:bg-primary disabled:text-on-primary',
+  secondary: 'disabled:bg-fill-1 disabled:text-text',
+  tertiary: 'disabled:bg-transparent disabled:text-text',
+  outlined: 'disabled:text-text',
+  danger: 'disabled:bg-danger disabled:text-on-danger disabled:opacity-100',
+  ghost: 'disabled:bg-transparent disabled:text-text',
+}
+
 const sizes: Record<ButtonSize, string> = {
   md: 'h-12 w-full px-4',
   sm: 'h-11 w-auto min-w-0 px-4',
@@ -112,7 +122,7 @@ export function Button({
       className={cn(
         base,
         variants[variant],
-        !loading && disabledColors[variant],
+        loading ? loadingColors[variant] : disabledColors[variant],
         sizes[size],
         className,
       )}
