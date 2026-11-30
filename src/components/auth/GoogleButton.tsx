@@ -63,7 +63,7 @@ export function GoogleButton() {
 
   return (
     <Button
-      variant="outlined"
+      variant={loading ? 'primary' : 'outlined'}
       leftIcon={<GoogleIcon />}
       type="button"
       loading={loading}

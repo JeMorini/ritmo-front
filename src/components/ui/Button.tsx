@@ -126,10 +126,13 @@ export function Button({
       {...props}
     >
       {loading ? (
-        <>
+        <span className="inline-flex flex-row items-center justify-center gap-2">
           <LoadingSpinner />
-          <span className="typo-small-strong">{loadingLabel ?? '...'}</span>
-        </>
+          <span className="typo-small-strong">
+            {loadingLabel ??
+              (typeof children === 'string' ? children : '...')}
+          </span>
+        </span>
       ) : (
         <>
           {leftIcon ? (
