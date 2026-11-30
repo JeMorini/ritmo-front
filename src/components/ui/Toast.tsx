@@ -4,7 +4,6 @@ import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 import type { Toast as ToastType } from '@/types/goal'
 
-/** Figma · Toast — ícone + mensagem + ação opcional (Desfazer / Tentar de novo / Entendi) */
 export function ToastStack({
   toasts,
   onDismiss,
@@ -12,7 +11,6 @@ export function ToastStack({
   toasts: ToastType[]
   onDismiss: (id: string) => void
 }) {
-  // Mobile: acima do CTA fixo “Cadastrar meta”; desktop: bottom padrão
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex flex-col items-center gap-2 px-5 lg:bottom-6">
       {toasts.map((toast) => (
@@ -30,7 +28,6 @@ function ToastItem({
   onDismiss: (id: string) => void
 }) {
   useEffect(() => {
-    // Figma · Toast 6s
     const id = window.setTimeout(() => onDismiss(toast.id), 6000)
     return () => window.clearTimeout(id)
   }, [toast.id, onDismiss])
@@ -41,7 +38,6 @@ function ToastItem({
     <div
       role="status"
       className={cn(
-        // Figma · Toast success e erro usam o mesmo fundo fill-2
         'pointer-events-auto flex w-full max-w-[var(--width-content)] items-center gap-3 rounded-md bg-fill-2 px-4 py-3 shadow-ritmo',
         'typo-small text-text',
       )}

@@ -4,10 +4,6 @@ import { Button } from '@/components/ui/Button'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { icons } from '@/foundations'
 
-/**
- * Figma · 2.1 Semana · carregando
- * Desktop: 2 colunas · Mobile: stack + CTA disabled no rodapé
- */
 export function WeekLoading() {
   return (
     <>
@@ -19,7 +15,6 @@ export function WeekLoading() {
         <Skeleton className="size-9 shrink-0" />
       </header>
 
-      {/* Desktop skeleton */}
       <div
         className="hidden gap-0 lg:grid lg:grid-cols-[minmax(0,464px)_minmax(0,1fr)]"
         aria-busy
@@ -55,7 +50,6 @@ export function WeekLoading() {
         </section>
       </div>
 
-      {/* Mobile skeleton — medidas do export 390 */}
       <div
         className="flex flex-col lg:hidden"
         aria-busy

@@ -3,7 +3,6 @@ import { AlertCircle } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 
-/** Figma · Banner — fundo danger-bg, ícone danger, texto branco */
 export function Banner({
   children,
   className,
@@ -28,5 +27,4 @@ export function Banner({
   )
 }
 
-/** Alias legado */
 export { Banner as Alert }

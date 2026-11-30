@@ -2,11 +2,9 @@ import { cn } from '@/lib/cn'
 
 export type LogoProps = {
   className?: string
-  /** Só o ícone lime (header da semana) */
   markOnly?: boolean
 }
 
-/** Mark oficial ritmo — SVG do Figma (Logo/Mark 28×28) */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
@@ -27,7 +25,6 @@ export function LogoMark({ className }: { className?: string }) {
   )
 }
 
-/** Logo completa — SVG do Figma (Logo/Full 87×28) */
 export function Logo({ className, markOnly = false }: LogoProps) {
   if (markOnly) {
     return <LogoMark className={cn('size-7 shrink-0', className)} />

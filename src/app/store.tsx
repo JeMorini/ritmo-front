@@ -31,7 +31,6 @@ type State = {
   goals: Goal[]
   completions: Completion[]
   weekStatus: WeekStatus
-  /** Figma · sem conexão — conteúdo em cache + banner */
   offline: boolean
   cachedAt: string | null
   overlay: Overlay
@@ -258,7 +257,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const unauthorized =
         err instanceof ApiError &&
         (err.status === 401 || err.code === 'nao-autorizado')
-      // sem-conexao OU 500 (Docker/DB fora): usa cache + banner offline
       const cache = readWeekCache()
       if (
         !unauthorized &&
@@ -292,7 +290,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setCachedUser(data.user)
         dispatch({ type: 'BOOTSTRAP_DONE', user: data.user })
       } catch (err) {
-        // 401 = token inválido. 500/sem-conexao (ex.: Docker/DB fora) = mantém sessão
         const unauthorized =
           err instanceof ApiError &&
           (err.status === 401 || err.code === 'nao-autorizado')
@@ -482,7 +479,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             return
           }
 
-          // Figma · já fechada / conflito em outro aparelho ou aba
           if (
             err.code === 'meta-fechada' ||
             err.code === 'ja-completa' ||

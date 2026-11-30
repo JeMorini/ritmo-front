@@ -35,7 +35,6 @@ export function GoalsPage() {
           !(showReady || isLoading) && 'lg:pt-0',
         )}
       >
-        {/* Figma · mobile */}
         <div className="mb-6 flex items-start gap-3 lg:hidden">
           <IconButton
             variant="soft"
@@ -92,7 +91,6 @@ export function GoalsPage() {
 
         {showReady ? (
           <div className="grid gap-10 lg:grid-cols-[minmax(0,464px)_minmax(0,1fr)] lg:gap-0">
-            {/* Figma · gaps: voltar→título 24 · título→resumo 16 · resumo→ajuda 16 */}
             <aside className="hidden flex-col lg:flex">
               <Link
                 to="/semana"
@@ -113,7 +111,6 @@ export function GoalsPage() {
               </p>
             </aside>
 
-            {/* Figma · divisor vertical zinc-900 · linhas #101012 · pl 68 */}
             <section className="lg:border-l lg:border-divider lg:pl-[68px]">
               {state.goals.length === 0 ? (
                 <p className="py-6 typo-small text-text-muted">

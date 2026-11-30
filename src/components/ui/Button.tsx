@@ -3,11 +3,6 @@ import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 import { borderedField } from './fieldStyles'
 
-/**
- * Figma · Regras de interação
- * primary | secondary (preenchido) | outlined (com borda) | tertiary/ghost (sem borda)
- * Foco só teclado · loading mantém tamanho e cor · spinner = currentColor
- */
 type ButtonVariant =
   | 'primary'
   | 'secondary'
@@ -66,7 +61,6 @@ const variants: Record<ButtonVariant, string> = {
   ),
 }
 
-/** Cores de disabled — NÃO aplicar no loading (Figma mantém a cor da variante) */
 const disabledColors: Record<ButtonVariant, string> = {
   primary: 'disabled:bg-fill-1 disabled:text-text-disabled',
   secondary: 'disabled:text-text-disabled',
@@ -76,7 +70,6 @@ const disabledColors: Record<ButtonVariant, string> = {
   ghost: 'disabled:text-text-disabled',
 }
 
-/** Figma · loading mantém a cor (atributo disabled não pode cinzar o botão) */
 const loadingColors: Record<ButtonVariant, string> = {
   primary: 'disabled:bg-primary disabled:text-on-primary',
   secondary: 'disabled:bg-fill-1 disabled:text-text',

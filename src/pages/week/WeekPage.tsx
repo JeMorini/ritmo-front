@@ -71,7 +71,6 @@ export function WeekPage() {
 
             {showContent && !isEmpty ? (
               <div className="grid gap-10 lg:grid-cols-[minmax(0,464px)_minmax(0,1fr)] lg:gap-0">
-                {/* Figma · coluna 464 · conteúdo 400 · gap 64 até o divisor (tracinho não encosta) */}
                 <aside className="flex flex-col">
                   <div className="flex w-full flex-col lg:max-w-[400px]">
                     <Progress value={totalDone} max={totalTarget} />
@@ -111,7 +110,6 @@ export function WeekPage() {
                 </aside>
 
                 <section className="flex flex-col lg:border-l lg:border-divider lg:pl-16">
-                  {/* Figma · título + empty no mesmo bloco (gap 8), como título/subtítulo */}
                   <header className="flex flex-col gap-2 lg:pt-2.5">
                     <h1 className="typo-title leading-6 text-text">Sua semana</h1>
                     {completions.length === 0 ? (

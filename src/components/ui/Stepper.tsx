@@ -2,7 +2,6 @@ import { Minus, Plus } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 
-/** Figma · Stepper — "N x na semana", de 1 a 7 */
 export function Stepper({
   value,
   onChange,

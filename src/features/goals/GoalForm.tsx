@@ -29,7 +29,6 @@ export function GoalForm({
 }: {
   initialName?: string
   initialTarget?: number
-  /** Figma · editar · quantidade menor que o já feito */
   alreadyDone?: number
   submitLabel?: string
   loading?: boolean
@@ -42,7 +41,6 @@ export function GoalForm({
   const [name, setName] = useState(initialName)
   const [target, setTarget] = useState(initialTarget)
   const [error, setError] = useState<string | null>(null)
-  /** Nome que gerou nome-repetido — evita `""` se o usuário apagar o campo */
   const [errorName, setErrorName] = useState('')
   const canSave = name.trim().length > 0
   const belowDone = alreadyDone > 0 && target < alreadyDone
@@ -80,7 +78,6 @@ export function GoalForm({
           value={name}
           onChange={(e) => {
             setName(e.target.value)
-            // Qualquer edição limpa erro de nome (vazio / repetido)
             if (error === 'nome-vazio' || error === 'nome-repetido') clearError()
           }}
           error={error === 'nome-vazio' || error === 'nome-repetido'}

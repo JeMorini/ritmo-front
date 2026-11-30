@@ -4,7 +4,6 @@ import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 import { IconButton } from './IconButton'
 
-/** Drawer lateral (Cadastrar / Editar meta) — alinhado ao Figma */
 export function Sheet({
   open,
   title,

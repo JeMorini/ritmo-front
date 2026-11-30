@@ -23,7 +23,6 @@ export function AuthLayout({
   top?: ReactNode
   icon?: ReactNode
   align?: 'start' | 'center'
-  /** Centraliza o bloco na vertical (estados curtos do Figma) */
   vCenter?: boolean
 }) {
   const centered = align === 'center'

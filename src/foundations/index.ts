@@ -1,8 +1,3 @@
-/**
- * Fundações do Ritmo — constantes espelhadas dos tokens CSS.
- * Use as classes utilitárias no JSX; estes valores servem para JS (motion, layout).
- */
-
 export const colors = {
   text: 'var(--color-text)',
   textMuted: 'var(--color-text-muted)',
@@ -19,7 +14,6 @@ export const colors = {
   border: 'var(--color-border)',
   borderHover: 'var(--color-border-hover)',
   divider: 'var(--color-divider)',
-  /** Figma · linhas da lista Suas metas */
   hairline: 'var(--color-hairline)',
   tintHoverSoft: 'var(--color-tint-hover-soft)',
   tintSelected: 'var(--color-tint-selected)',
@@ -31,9 +25,7 @@ export const colors = {
   primaryText: 'var(--color-primary-text)',
   focus: 'var(--color-focus)',
   danger: 'var(--color-danger)',
-  /** Figma #281010 */
   dangerBg: 'var(--color-danger-bg)',
-  /** Figma #1A220E */
   successBg: 'var(--color-success-bg)',
 } as const
 
@@ -62,7 +54,6 @@ export const motion = {
   quick: 150,
   fast: 250,
   medium: 350,
-  /** Fechar drawer/sheet usa fast (250ms), abrir usa medium (350ms). */
   drawerOpen: 350,
   drawerClose: 250,
 } as const
@@ -76,7 +67,6 @@ export const layout = {
 } as const
 
 export const icons = {
-  /** Lucide stroke padrão do sistema */
   strokeWidth: 1.5,
   sizeInText: 16,
   sizeButton: 20,
@@ -93,10 +83,8 @@ export const typography = {
   caption: { size: 12, lineHeight: 16, weight: 400 },
 } as const
 
-/** Regras de escrita (UX writing) */
 export const copy = {
   locale: 'pt-BR',
   tone: 'você',
-  /** Botões começam com verbo. */
   buttonVerbFirst: true,
 } as const

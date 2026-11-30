@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { icons } from '@/foundations'
 
-/** Figma · 2.3 Suas metas · carregando */
 export function GoalsLoading() {
   return (
     <div

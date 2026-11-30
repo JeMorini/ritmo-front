@@ -1,9 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-/**
- * Figma · Dialog — modal central (ex.: confirmar exclusão)
- */
 export function Dialog({
   open,
   title,

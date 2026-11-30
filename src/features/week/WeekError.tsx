@@ -2,7 +2,6 @@ import { AlertCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { icons } from '@/foundations'
 
-/** Figma · 2.1 Semana · erro ao carregar — centro da página */
 export function WeekError({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="flex min-h-[60dvh] flex-col items-center justify-center px-5 text-center">

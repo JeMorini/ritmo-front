@@ -1,6 +1,5 @@
 import { cn } from '@/lib/cn'
 
-/** Figma · Progress — barra 8px / fill-1 track / gap 16px / texto muted · % text */
 export function Progress({
   value,
   max,

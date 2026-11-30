@@ -6,18 +6,15 @@ type OfflineBannerProps = {
   className?: string
 } & (
   | {
-      /** Figma · 2.1 Semana · sem conexão */
       variant?: 'semana'
       savedAtLabel: string
     }
   | {
-      /** Figma · 2.3 Suas metas · sem conexão */
       variant: 'metas'
       savedAtLabel?: never
     }
 )
 
-/** Figma · banner sem conexão (fill-1 + ícone info) */
 export function OfflineBanner(props: OfflineBannerProps) {
   const { className } = props
   const message =

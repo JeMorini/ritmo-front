@@ -3,12 +3,6 @@ import { Check, Plus } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 
-/**
- * Figma · Chip (Semana)
- * - padrão: serrilhado + bg chip + Plus
- * - feita hoje: borda contínua + bg da tela + Check branco
- * - concluído: fill-1 + Check/fração primary
- */
 export function Chip({
   label,
   done,

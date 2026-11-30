@@ -3,11 +3,6 @@ import { formatTime } from '@/lib/date'
 import { icons } from '@/foundations'
 import { cn } from '@/lib/cn'
 
-/**
- * Figma · HistoryItem
- * desktop: "Você completou {nome} às HH:MM" · nome corta em 170px
- * mobile: "{nome} HH:MM Desfazer" (sem "Você completou… às")
- */
 export function HistoryItem({
   goalName,
   at,
@@ -34,7 +29,6 @@ export function HistoryItem({
           compact ? 'typo-caption' : 'typo-small',
         )}
       >
-        {/* Desktop */}
         <span className="hidden lg:inline">
           Você completou{' '}
           <span
@@ -48,7 +42,6 @@ export function HistoryItem({
           </span>{' '}
           às {time}
         </span>
-        {/* Mobile · formato curto */}
         <span className="inline lg:hidden">
           <span
             className={cn(

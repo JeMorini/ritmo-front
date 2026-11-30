@@ -12,7 +12,6 @@ import { WeekPage } from '@/pages/week/WeekPage'
 import { AppHeader } from '@/components/layout/AppHeader'
 import { cn } from '@/lib/cn'
 
-/** Enquanto valida o token: skeleton do Figma (nunca spinner) */
 function BootSkeleton() {
   const { pathname } = useLocation()
   const onMetas = pathname.startsWith('/metas')
@@ -48,7 +47,6 @@ function Protected() {
 
 function GuestOnly() {
   const { state } = useStore()
-  // Auth: fundo vazio (Figma não tem spinner de bootstrap)
   if (state.bootstrapping) {
     return <main className="min-h-dvh bg-bg" aria-busy aria-label="Carregando" />
   }

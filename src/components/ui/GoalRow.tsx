@@ -2,11 +2,6 @@ import { Pencil, Trash2 } from 'lucide-react'
 import { icons } from '@/foundations'
 import { IconButton } from './IconButton'
 
-/**
- * Figma · GoalRow
- * altura ~76px · nome body-strong · status caption muted
- * botões soft 44px fill-1 · offline: desabilitados
- */
 export function GoalRow({
   name,
   done,

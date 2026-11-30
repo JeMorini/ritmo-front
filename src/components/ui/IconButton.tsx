@@ -2,10 +2,6 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { icons } from '@/foundations'
 
-/**
- * Figma · IconButton
- * ghost | bordered (com borda) | soft (só fill-1, 44px — GoalRow Figma)
- */
 export type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   label: string
   children: ReactNode

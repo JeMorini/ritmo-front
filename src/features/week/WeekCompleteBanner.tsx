@@ -24,7 +24,6 @@ function nextSundayLabel(from = new Date()) {
   return `domingo, ${d.getDate()} de ${months[d.getMonth()]}`
 }
 
-/** Figma · Semana · semana concluída — banner sob o progress */
 export function WeekCompleteBanner({ total }: { total: number }) {
   return (
     <div

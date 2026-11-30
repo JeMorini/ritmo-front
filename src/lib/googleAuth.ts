@@ -49,7 +49,6 @@ export function getGoogleClientId() {
   return import.meta.env.VITE_GOOGLE_CLIENT_ID?.trim() || ''
 }
 
-/** Abre o seletor do Google e devolve o access token. */
 export async function requestGoogleAccessToken() {
   const clientId = getGoogleClientId()
   if (!clientId) throw new Error('google-nao-configurado')

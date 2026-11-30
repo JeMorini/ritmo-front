@@ -1,6 +1,5 @@
 import { cn } from '@/lib/cn'
 
-/** Figma · Avatar */
 export function Avatar({
   initials,
   label,

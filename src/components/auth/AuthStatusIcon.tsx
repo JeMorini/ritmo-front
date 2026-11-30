@@ -2,7 +2,6 @@ import { AlertCircle, Mail } from 'lucide-react'
 import { icons } from '@/foundations'
 import { cn } from '@/lib/cn'
 
-/** Figma · ícone de status nas telas curtas de auth (~48px) */
 export function AuthStatusIcon({
   tone,
 }: {

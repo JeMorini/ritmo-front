@@ -13,7 +13,6 @@ export function AppHeader({
   className,
 }: {
   showDate?: boolean
-  /** Figma · Semana vazia: só logo + avatar (CTA fica no EmptyWeek) */
   showCadastrar?: boolean
   className?: string
 }) {
@@ -36,8 +35,6 @@ export function AppHeader({
       </div>
 
       <div className="flex shrink-0 items-center gap-3">
-        {/* Figma · mobile: CTA fica no rodapé; desktop: no header
-            (wrapper — Button base usa inline-flex e sobrescreve `hidden`) */}
         {showCadastrar ? (
           <div className="hidden lg:block">
             <Button

@@ -23,7 +23,6 @@ const weekdays = [
   'Sábado',
 ]
 
-/** Semana domingo → sábado */
 function startOfWeek(date: Date) {
   const d = new Date(date)
   d.setDate(d.getDate() - d.getDay())

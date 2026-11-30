@@ -3,7 +3,6 @@ export type { ButtonProps } from './Button'
 
 export { Input } from './Input'
 export type { InputProps } from './Input'
-/** Figma · Field */
 export { Input as Field } from './Input'
 
 export { Label } from './Label'
